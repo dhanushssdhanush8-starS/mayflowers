@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya Flowers | Every Flower Tells a Beautiful Story</title>
+<meta name="description" content="Maya Flowers: luxury fresh flower bouquets, wedding floral design and gift hampers, with same-day hand delivery in Mumbai.">
+<style>
+:root{--crimson:#B81D4D;--blush:#F7D6E0;--gold:#C59B27;--sage:#4A5D23;--ivory:#FFFDF9;--ink:#2d2224;--muted:#6f6266;--line:#ecdfe2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:36px;color:var(--crimson);margin-bottom:8px}
+.sec-head p{color:var(--muted)}
+.ph{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:600;transition:all .25s ease;font-family:inherit}
+.btn-primary{background:var(--crimson);color:#fff;box-shadow:0 8px 20px rgba(184,29,77,.25)}
+.btn-primary:hover{background:#9c1640;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--crimson);border:1.5px solid var(--crimson)}
+.btn-outline:hover{background:var(--blush);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:var(--ivory);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(45,34,36,.05)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px;padding:0 24px;max-width:1280px;margin:0 auto}
+.nav-logo img{height:64px;width:auto}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--crimson);transition:width .3s}
+.nav-links a:hover{color:var(--crimson)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.icon-btn{background:none;border:0;cursor:pointer;color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.icon-btn:hover{background:var(--blush)}
+.cart-count{position:absolute;top:-2px;right:-2px;background:var(--crimson);color:#fff;font-size:11px;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.cart-wrap{position:relative}
+.menu-toggle{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:600px;display:flex;align-items:center;background:linear-gradient(105deg,var(--ivory) 0%,var(--ivory) 40%,rgba(255,253,249,0) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:56px;color:var(--crimson);margin-bottom:18px}
+.hero h1 em{color:var(--sage);font-style:italic;font-weight:500}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:30px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.hero-trust b{display:block;color:var(--sage);font-family:Georgia,serif;font-size:20px}
+.hero-img{height:480px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(184,29,77,.18);position:relative;border:6px solid #fff}
+.hero-img img:hover{transform:scale(1.04)}
+.hero-badge{position:absolute;bottom:20px;left:20px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.1);font-size:13px}
+.hero-badge b{display:block;color:var(--crimson);font-family:Georgia,serif;font-size:16px}
+
+/* Occasions */
+.occ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.occ{position:relative;border-radius:20px;overflow:hidden;height:300px;display:block;box-shadow:0 10px 30px rgba(45,34,36,.08)}
+.occ img:hover{transform:scale(1.08)}
+.occ::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(45,34,36,.75) 100%)}
+.occ-text{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;color:#fff}
+.occ-text h3{font-size:22px;margin-bottom:4px}
+.occ-text span{font-size:13px;opacity:.9}
+.occ:hover{transform:translateY(-6px);transition:transform .3s}
+
+/* Collections */
+.coll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.coll{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:all .3s ease}
+.coll:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(184,29,77,.12)}
+.coll-img{height:230px;overflow:hidden}
+.coll:hover .ph{transform:scale(1.06)}
+.coll-body{padding:20px}
+.coll-body h3{font-size:19px;color:var(--crimson);margin-bottom:6px}
+.coll-body p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.coll-body a{font-size:14px;font-weight:700;color:var(--sage)}
+.coll-body a:hover{text-decoration:underline}
+
+/* Products */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.prod{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:all .3s ease}
+.prod:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(45,34,36,.1)}
+.prod-img{position:relative;height:260px;overflow:hidden}
+.prod:hover .ph{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.prod-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.prod-body h3{font-size:19px;margin-bottom:6px}
+.stars{color:var(--gold);font-size:14px;margin-bottom:8px;letter-spacing:2px}
+.stars small{color:var(--muted);letter-spacing:0;margin-left:4px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-size:20px;font-weight:700;color:var(--crimson)}
+.add-btn{background:var(--sage);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.add-btn:hover{background:#3b4a1b}
+
+/* Why choose */
+.why{background:linear-gradient(180deg,var(--blush) 0%,#fbeef2 100%)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pillar{background:#fff;border-radius:22px;padding:36px 30px;text-align:center;box-shadow:0 12px 30px rgba(184,29,77,.08);transition:transform .3s}
+.pillar:hover{transform:translateY(-6px)}
+.pillar-icon{width:70px;height:70px;border-radius:50%;background:var(--blush);display:grid;place-items:center;margin:0 auto 18px;font-size:30px}
+.pillar h3{font-size:21px;color:var(--crimson);margin-bottom:10px}
+.pillar p{color:var(--muted);font-size:15px}
+
+/* Testimonials */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;transition:box-shadow .3s}
+.review:hover{box-shadow:0 16px 36px rgba(45,34,36,.08)}
+.review .stars{margin-bottom:12px}
+.review p{color:var(--ink);font-style:italic;margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Georgia,serif}
+.who b{display:block;font-size:15px}
+.who small{color:var(--muted);font-size:12px}
+
+/* Contact */
+.contact{background:var(--sage);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contact h2{font-size:36px;margin-bottom:12px}
+.contact p{opacity:.9;margin-bottom:24px}
+.contact-list{display:grid;gap:14px}
+.contact-list div{background:rgba(255,255,255,.08);border-radius:16px;padding:16px 20px}
+.contact-list small{display:block;opacity:.75;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.contact-list a,.contact-list span{font-size:17px;font-weight:600}
+.contact-img{height:340px;border-radius:24px;overflow:hidden;border:5px solid rgba(255,255,255,.2)}
+
+/* Footer */
+footer{background:var(--ink);color:#e6d9dc;padding:64px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot-logo{background:#fff;border-radius:20px;padding:14px;display:inline-block}
+.foot-logo img{height:86px;width:auto}
+.foot-grid p{font-size:14px;opacity:.8;margin-top:16px;max-width:300px}
+.foot-grid h4{color:#fff;font-family:Georgia,serif;font-size:17px;margin-bottom:14px}
+.foot-grid ul{list-style:none;display:grid;gap:9px;font-size:14px}
+.foot-grid ul a{opacity:.85}
+.foot-grid ul a:hover{color:var(--gold);opacity:1}
+.foot-bottom{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.75}
+
+/* Toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--crimson);color:#fff;padding:12px 24px;border-radius:999px;font-size:14px;box-shadow:0 12px 30px rgba(184,29,77,.35);transition:transform .4s ease;z-index:200}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media (max-width:1080px){
+  .prod-grid,.coll-grid{grid-template-columns:repeat(2,1fr)}
+  .occ-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{gap:18px;font-size:14px}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu-toggle{display:grid}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:var(--ivory);padding:20px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+  .hero-img{height:360px}
+  .why-grid,.reviews-grid{grid-template-columns:1fr}
+  .contact-img{height:240px}
+}
+@media (max-width:560px){
+  section{padding:52px 0}
+  .wrap{padding:0 18px}
+  .nav-logo img{height:50px}
+  .sec-head h2,.contact h2{font-size:28px}
+  .occ-grid,.prod-grid,.coll-grid{grid-template-columns:1fr}
+  .occ{height:240px}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-trust{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo" aria-label="Maya Flowers home"><img src="maya-logo.png" alt="Maya Flowers logo: pink roses in a bouquet with the script name Maya Flowers"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#collections">Collections</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#custom">Custom Bouquets</a>
+      <a href="#about">About Us</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search" title="Search" onclick="showToast('Search is coming soon')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="cart-wrap">
+        <button class="icon-btn" aria-label="Cart" title="Cart" onclick="showToast('Your cart is empty')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        </button>
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </div>
+      <a href="#collections" class="btn btn-primary btn-sm">Shop Now</a>
+      <button class="icon-btn menu-toggle" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top" style="padding:64px 0">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Luxury Floral Boutique</p>
+      <h1>Every Flower Tells a <em>Beautiful</em> Story</h1>
+      <p class="lead">Hand-tied bouquets of farm-fresh roses, lilies and seasonal blooms, arranged with care and delivered to your door the same day.</p>
+      <div class="hero-btns">
+        <a href="#collections" class="btn btn-primary">Order Fresh Bouquets</a>
+        <a href="#collections" class="btn btn-outline">Explore Collections</a>
+      </div>
+      <div class="hero-trust">
+        <div><b>100%</b>Farm-fresh blooms</div>
+        <div><b>4.9★</b>Customer rating</div>
+        <div><b>Same Day</b>Hand delivery</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img class="ph" src="https://images.unsplash.com/photo-1552174965-c6616f62fc4f?w=1200&q=80&auto=format&fit=crop" alt="Luxury bouquet of fresh pink and red roses arranged with soft green leaves">
+      <div class="hero-badge"><b>Fresh Pink Roses</b>Wrapped in luxury paper with satin ribbon</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BY OCCASION -->
+<section id="occasions" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Shop by Occasion</p>
+      <h2>For Every Moment That Matters</h2>
+      <p>Birthdays, anniversaries, weddings, and every heartfelt thank you.</p>
+    </div>
+    <div class="occ-grid">
+      <a href="#collections" class="occ"><img class="ph" src="https://images.unsplash.com/photo-1567696153821-ab501e3305f1?w=900&q=80&auto=format&fit=crop" alt="Bright yellow sunflowers in a cheerful birthday bouquet"><div class="occ-text"><h3>Birthdays</h3><span>Celebrate in bloom</span></div></a>
+      <a href="#collections" class="occ"><img class="ph" src="https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?w=900&q=80&auto=format&fit=crop" alt="Deep red roses for an anniversary"><div class="occ-text"><h3>Anniversaries</h3><span>Love that lasts</span></div></a>
+      <a href="#collections" class="occ"><img class="ph" src="https://images.unsplash.com/photo-1522574836576-3fd624dc84d1?w=900&q=80&auto=format&fit=crop" alt="Elegant assorted roses for a wedding arrangement"><div class="occ-text"><h3>Weddings</h3><span>Floral design for your day</span></div></a>
+      <a href="#collections" class="occ"><img class="ph" src="https://images.unsplash.com/photo-1511201173873-c327e63eb6c4?w=900&q=80&auto=format&fit=crop" alt="Soft pink peonies for a sympathy and thank you gift"><div class="occ-text"><h3>Sympathy &amp; Thank You</h3><span>Gentle, heartfelt gifts</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTIONS -->
+<section id="collections" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Featured Collections</p>
+      <h2>Curated for Every Taste</h2>
+      <p>From romantic pink roses to luxury gift hampers.</p>
+    </div>
+    <div class="coll-grid">
+      <article class="coll">
+        <div class="coll-img"><img class="ph" src="https://images.unsplash.com/photo-1552174965-c6616f62fc4f?w=800&q=80&auto=format&fit=crop" alt="Romantic pink rose bouquet wrapped in paper" loading="lazy"></div>
+        <div class="coll-body"><h3>Romantic Pink Roses</h3><p>Fresh garden roses wrapped in luxury paper.</p><a href="#bestsellers">Shop collection →</a></div>
+      </article>
+      <article class="coll">
+        <div class="coll-img"><img class="ph" src="https://images.unsplash.com/photo-1522574836576-3fd624dc84d1?w=800&q=80&auto=format&fit=crop" alt="Wedding floral centerpiece with assorted roses" loading="lazy"></div>
+        <div class="coll-body"><h3>Wedding &amp; Events</h3><p>Elegant centerpieces, arches and bridal bouquets.</p><a href="#custom">Design yours →</a></div>
+      </article>
+      <article class="coll">
+        <div class="coll-img"><img class="ph" src="https://images.unsplash.com/photo-1740691034824-57d585ca84b6?w=800&q=80&auto=format&fit=crop" alt="Fresh red and pink tulips in a glass vase" loading="lazy"></div>
+        <div class="coll-body"><h3>Pastel &amp; Seasonal</h3><p>Fresh tulips, peonies and lilies picked for the season.</p><a href="#bestsellers">Shop collection →</a></div>
+      </article>
+      <article class="coll">
+        <div class="coll-img"><img class="ph" src="https://images.unsplash.com/photo-1759563874678-844afcc582b8?w=800&q=80&auto=format&fit=crop" alt="Luxury gift box finished with a satin ribbon" loading="lazy"></div>
+        <div class="coll-body"><h3>Gift Boxes &amp; Hampers</h3><p>Roses and treats arranged in hatboxes with satin ribbons.</p><a href="#collections">Shop collection →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section id="bestsellers">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Bestselling Bouquets</p>
+      <h2>Our Most Loved Arrangements</h2>
+      <p>Chosen by our customers, arranged by our florists.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="prod">
+        <div class="prod-img"><span class="tag">Bestseller</span><img class="ph" src="https://images.unsplash.com/photo-1615768533242-e6c16ae4b58d?w=800&q=80&auto=format&fit=crop" alt="Red Rose Bouquet with deep red roses" loading="lazy"></div>
+        <div class="prod-body">
+          <h3>Red Rose Bouquet</h3>
+          <div class="stars">★★★★★ <small>(128)</small></div>
+          <div class="price-row"><span class="price">₹499</span><button class="add-btn" onclick="addToCart('Red Rose Bouquet')">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img"><span class="tag">New</span><img class="ph" src="https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?w=800&q=80&auto=format&fit=crop" alt="Pink Rose Bouquet with soft blush roses" loading="lazy"></div>
+        <div class="prod-body">
+          <h3>Pink Rose Bouquet</h3>
+          <div class="stars">★★★★★ <small>(96)</small></div>
+          <div class="price-row"><span class="price">₹599</span><button class="add-btn" onclick="addToCart('Pink Rose Bouquet')">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img"><img class="ph" src="https://images.unsplash.com/photo-1454262041357-5d96f50a2f27?w=800&q=80&auto=format&fit=crop" alt="Orchid Bouquet with white and purple orchids" loading="lazy"></div>
+        <div class="prod-body">
+          <h3>Orchid Bouquet</h3>
+          <div class="stars">★★★★☆ <small>(64)</small></div>
+          <div class="price-row"><span class="price">₹899</span><button class="add-btn" onclick="addToCart('Orchid Bouquet')">Add to Cart</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img"><img class="ph" src="https://images.unsplash.com/photo-1740691034824-57d585ca84b6?w=800&q=80&auto=format&fit=crop" alt="Tulip Bouquet in red and pink" loading="lazy"></div>
+        <div class="prod-body">
+          <h3>Tulip Bouquet</h3>
+          <div class="stars">★★★★★ <small>(81)</small></div>
+          <div class="price-row"><span class="price">₹999</span><button class="add-btn" onclick="addToCart('Tulip Bouquet')">Add to Cart</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why Choose Maya Flowers</p>
+      <h2>Crafted With Care, Every Time</h2>
+    </div>
+    <div class="why-grid">
+      <div class="pillar"><div class="pillar-icon">🌿</div><h3>100% Farm-Fresh Blooms</h3><p>Sourced fresh each morning from trusted growers, so every stem arrives vibrant and long-lasting.</p></div>
+      <div class="pillar"><div class="pillar-icon">🚚</div><h3>Same-Day Hand Delivery</h3><p>Ordered before noon? We deliver the same day, hand-carried and gently packed to arrive perfect.</p></div>
+      <div class="pillar"><div class="pillar-icon">🎀</div><h3>Custom Handcrafted Arrangements</h3><p>Tell us the occasion and our florists will design a bouquet that reflects your story.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Customer Stories</p>
+      <h2>Loved by Our Customers</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review"><div class="stars">★★★★★</div><p>"Ordered the pink roses for my mother's birthday. The pastel wrapping and fresh fragrance made her entire week."</p><div class="who"><div class="avatar">AS</div><div><b>Ananya Sharma</b><small>Mumbai</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Delivered right on time for our anniversary. Every rose was crisp and vibrant, and the handwritten note was a lovely touch."</p><div class="who"><div class="avatar">RK</div><div><b>Rohan Kulkarni</b><small>Pune</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"The lily arrangement lasted over a week in our living room. Truly the most reliable and tasteful online florist."</p><div class="who"><div class="avatar">MK</div><div><b>Meera Krishnan</b><small>Chennai</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM / CONTACT -->
+<section class="contact" id="custom">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--blush)">Custom Bouquets &amp; Contact</p>
+      <h2>Visit or Reach Maya Flowers</h2>
+      <p>Planning a wedding, a celebration or a corporate event? Share your vision and our florists will create something truly yours.</p>
+      <div class="contact-list">
+        <div><small>Phone</small><a href="tel:+919820451234">+91 98204 51234</a></div>
+        <div><small>Email</small><a href="mailto:hello@mayaflowers.in">hello@mayaflowers.in</a></div>
+        <div><small>Studio</small><span>14 Blossom Lane, Bandra West, Mumbai 400050</span></div>
+      </div>
+    </div>
+    <div class="contact-img"><img class="ph" src="https://images.unsplash.com/photo-1522574836576-3fd624dc84d1?w=1000&q=80&auto=format&fit=crop" alt="Custom wedding floral arrangement by Maya Flowers" loading="lazy"></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><img src="maya-logo.png" alt="Maya Flowers logo"></div>
+        <p>Every flower tells a beautiful story. Luxury fresh bouquets, wedding floral design and gift hampers, made by hand in Mumbai.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul><li><a href="#collections">Collections</a></li><li><a href="#occasions">Occasions</a></li><li><a href="#bestsellers">Bestsellers</a></li><li><a href="#custom">Custom Bouquets</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#custom">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <ul><li>14 Blossom Lane, Bandra West</li><li>Mumbai 400050</li><li><a href="tel:+919820451234">+91 98204 51234</a></li><li><a href="mailto:hello@mayaflowers.in">hello@mayaflowers.in</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maya Flowers. All rights reserved.</span>
+      <span>Photos from Unsplash.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let cartTotal = 0;
+const cartCount = document.getElementById('cartCount');
+const toastEl = document.getElementById('toast');
+let toastTimer;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+function addToCart(name) {
+  cartTotal += 1;
+  cartCount.textContent = cartTotal;
+  cartCount.style.display = 'grid';
+  showToast(name + ' added to your cart');
+}
+
+// Close the mobile menu after tapping a link
+document.querySelectorAll('#navLinks a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+</script>
+</body>
+</html>
